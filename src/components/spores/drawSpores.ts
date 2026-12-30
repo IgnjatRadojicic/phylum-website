@@ -1,13 +1,21 @@
 import { Geometry, Mesh, Program, Renderer } from 'ogl';
-import { settle, step, type Pointer, type Spore } from './colony';
+import { settle, step, type Page, type Pointer, type Spore } from './colony';
 import { FRAGMENT, VERTEX } from './shaders';
 
-const MOST = 80;
+const MOST = 320;
 const SHARPEST = 2;
 const LONGEST_STEP = 1 / 30;
 
+/** What the spores gather around. */
+interface Landmarks {
+	hero: HTMLElement;
+	logo: HTMLElement;
+	/** Its data-loaded says from 0 to 1 how far the strand has come. */
+	strand: HTMLElement;
+}
+
 /** Draws the spores of the whole page on a canvas that stays where the window is. Gives back how to stop it, or null if this browser cannot. */
-export function drawSpores(canvas: HTMLCanvasElement, hero: HTMLElement, logo: HTMLElement, isStill: boolean): (() => void) | null {
+export function drawSpores(canvas: HTMLCanvasElement, { hero, logo, strand }: Landmarks, isStill: boolean): (() => void) | null {
 	const renderer = new Renderer({ canvas, alpha: true, premultipliedAlpha: true, antialias: false, depth: false, dpr: Math.min(window.devicePixelRatio, SHARPEST), powerPreference: 'low-power' });
 	const { gl } = renderer;
 	if (!renderer.isWebgl2) return null;
@@ -25,7 +33,7 @@ export function drawSpores(canvas: HTMLCanvasElement, hero: HTMLElement, logo: H
 	program.setBlendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 	const mesh = new Mesh(gl, { geometry, program, mode: gl.TRIANGLE_STRIP, frustumCulled: false });
 
-	let spores: Spore[] = [];
+	let spores: Spore[] = [], page: Page | null = null;
 	let frame = 0, last = 0, time = 0;
 	const pointer: Pointer = { x: 0, y: 0, speedX: 0, speedY: 0, isThere: false };
 	let movedAt = 0;
@@ -36,15 +44,15 @@ export function drawSpores(canvas: HTMLCanvasElement, hero: HTMLElement, logo: H
 		canvas.style.width = canvas.style.height = '';  // The style sheet knows better: a phone's bars come and go
 		room[0] = width;
 		room[1] = height;
-		const middle = logo.getBoundingClientRect(), all = hero.parentElement ?? hero;
-		const before = spores;
-		spores = settle({
-			width, height: all.offsetTop + all.offsetHeight, heroTop: hero.offsetTop, heroHeight: hero.offsetHeight,
+		const boxOf = (element: HTMLElement) => { const { top, height: tall } = element.getBoundingClientRect(); return { top: top + window.scrollY, height: tall }; };
+		const middle = logo.getBoundingClientRect(), all = boxOf(hero.parentElement ?? hero);
+		page = {
+			width, height: all.top + all.height, hero: boxOf(hero), strand: boxOf(strand),
 			logoX: middle.left + middle.width / 2, logoY: middle.top + middle.height / 2 + window.scrollY, logoWidth: middle.width,
-		}).slice(0, MOST).map((spore, i) => {
-			const same = before[i];  // An answer that opens makes the page longer, and those above stay where they float
-			return same?.homeX === spore.homeX && same.homeY === spore.homeY ? same : spore;
-		});
+		};
+		// An answer that opens makes the page longer, and those above stay where they float
+		const before = new Map(spores.map(spore => [spore.key, spore]));
+		spores = settle(page).slice(0, MOST).map(spore => before.get(spore.key) ?? spore);
 		draw();
 	}
 
@@ -71,7 +79,7 @@ export function drawSpores(canvas: HTMLCanvasElement, hero: HTMLElement, logo: H
 		last = now;
 		time += seconds;
 		if (now - movedAt > 60) pointer.speedX = pointer.speedY = 0;  // It rests
-		step(spores, pointer, seconds, time);
+		if (page) step(spores, page, pointer, seconds, time, Number(strand.dataset['loaded']));
 		draw();
 	}
 

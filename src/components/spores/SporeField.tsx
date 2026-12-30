@@ -3,7 +3,7 @@ import type { SectionId } from '../../constants/site';
 
 const HERO: SectionId = 'home';
 
-export const LOGO_ID = 'logo';
+export const LOGO_ID = 'logo', STRAND_ID = 'strand';
 
 /** Behind the whole page. It comes after everything that can be read, so that nobody waits for it. */
 export default function SporeField() {
@@ -12,9 +12,9 @@ export default function SporeField() {
 		let stop: (() => void) | null = null;
 		let isGone = false;
 		void import('./drawSpores').then(({ drawSpores }) => {
-			const hero = document.getElementById(HERO), logo = document.getElementById(LOGO_ID);
-			if (isGone || !ref.current || !hero || !logo) return;
-			stop = drawSpores(ref.current, hero, logo, window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+			const hero = document.getElementById(HERO), logo = document.getElementById(LOGO_ID), strand = document.getElementById(STRAND_ID);
+			if (isGone || !ref.current || !hero || !logo || !strand) return;
+			stop = drawSpores(ref.current, { hero, logo, strand }, window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 			ref.current.style.opacity = '1';
 		}).catch(() => undefined);  // The page is whole without them
 		return () => {
