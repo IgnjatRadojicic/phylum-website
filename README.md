@@ -11,7 +11,7 @@ npm run preview   # the finished page at http://localhost:4173
 
 | What | Where |
 |---|---|
-| The version, the downloads, all links, Discord | `src/constants/site.ts` |
+| The downloads, all links, Discord | `src/constants/site.ts` |
 | The questions and answers, on the page and for search engines | `src/constants/questions.ts` |
 | The words of each part | `src/components/sections` |
 | Title and description in search results | `index.html` |
@@ -19,7 +19,7 @@ npm run preview   # the finished page at http://localhost:4173
 | How a spore looks | `src/components/spores/shaders.ts` |
 | The strand of spores in the footer | `growStrand` in `src/components/spores/colony.ts` |
 
-**With a new version of Phylum,** change `VERSION` in `src/constants/site.ts`.
+**A new version of Phylum** needs no change here. Each build asks GitHub for the newest release that has all files, pre-releases included (`scripts/release.mjs`). A webhook of the Phylum repository starts a build at Vercel when a release is published.
 
 ## Vercel
 

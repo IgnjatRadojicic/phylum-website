@@ -1,4 +1,4 @@
-import { GITHUB_URL, LINKS, PLAYER_DOWNLOADS, VERSION } from '../../constants/site';
+import { GITHUB_URL, IS_TEST, LINKS, PLAYER_DOWNLOADS, VERSION } from '../../constants/site';
 import Column from '../ui/Column';
 import Downloads from '../ui/Downloads';
 import PlainList from '../ui/PlainList';
@@ -8,7 +8,7 @@ import TextLink from '../ui/TextLink';
 
 export default function Play() {
 	return (
-		<Section id="play" title="How to play Darkspore again" intro={`You can play the pre-release today. Version ${VERSION} is a test version, so expect bugs and tell us about them.`}>
+		<Section id="play" title="How to play Darkspore again" intro={IS_TEST ? `You can play the pre-release today. Version ${VERSION} is a test version, so expect bugs and tell us about them.` : `The newest version is ${VERSION}. If you find a bug, please tell us about it.`}>
 			<Downloads files={PLAYER_DOWNLOADS} />
 			<p className="mt-4 text-[15px] text-quiet">All files are on <TextLink href={LINKS.RELEASE}>GitHub</TextLink>, with their <TextLink href={LINKS.CHECKSUMS}>checksums</TextLink> and the <TextLink href={GITHUB_URL}>code</TextLink> that they are built from.</p>
 			<div className="mt-14 grid gap-14 min-[900px]:grid-cols-[1.5fr_1fr]">

@@ -3,9 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "release": "node scripts/release.mjs",
+    "dev": "npm run release && vite",
     "lint": "eslint .",
-    "build": "tsc && vite build && vite build --ssr src/prerender.tsx --outDir .prerender --emptyOutDir && node scripts/prerender.mjs",
+    "build": "npm run release && tsc && vite build && vite build --ssr src/prerender.tsx --outDir .prerender --emptyOutDir && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

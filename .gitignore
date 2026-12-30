@@ -3,3 +3,4 @@ dist/
 .prerender/
 .vercel/
 .env*
+src/constants/release.json

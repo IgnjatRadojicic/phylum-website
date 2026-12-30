@@ -1,11 +1,15 @@
 import type { IconName } from '../components/ui/Icon';
+import release from './release.json';
 
-/** All that changes with a new version or a new address stands here. */
-export const VERSION = '0.1.17';
+/** The newest release on GitHub, which scripts/release.mjs looks up for each build. */
+export const { version: VERSION, isTest: IS_TEST } = release;
 
 export const GITHUB_URL = 'https://github.com/IgnjatRadojicic/Phylum';
 
-const DOWNLOADS = `${GITHUB_URL}/releases/download/v${VERSION}`;
+const { setup, portable, appImage, hostZip, hostTar, checksums } = release.files;
+
+/** Counted as GitHub and Windows do. */
+const megabytes = ({ bytes }: { bytes: number }) => `${Math.round(bytes / 2 ** 20)} MB`;
 
 export interface Download {
 	title: string;
@@ -17,18 +21,18 @@ export interface Download {
 }
 
 export const PLAYER_DOWNLOADS: Download[] = [
-	{ title: 'Windows', details: 'Setup, 66 MB. Best for most', icon: 'windows', href: `${DOWNLOADS}/PhylumLauncher-win-Setup.exe`, isUsual: true },
-	{ title: 'Windows portable', details: 'ZIP, 59 MB. Nothing to install', icon: 'windows', href: `${DOWNLOADS}/PhylumLauncher-win-Portable.zip` },
-	{ title: 'Linux', details: 'AppImage, 60 MB. For all distributions', icon: 'linux', href: `${DOWNLOADS}/PhylumLauncher.AppImage` },
+	{ title: 'Windows', details: `Setup, ${megabytes(setup)}. Best for most`, icon: 'windows', href: setup.href, isUsual: true },
+	{ title: 'Windows portable', details: `ZIP, ${megabytes(portable)}. Nothing to install`, icon: 'windows', href: portable.href },
+	{ title: 'Linux', details: `AppImage, ${megabytes(appImage)}. For all distributions`, icon: 'linux', href: appImage.href },
 ];
 
 export const HOST_DOWNLOADS: Download[] = [
-	{ title: 'Package for Windows', details: 'ZIP, with setup.cmd', icon: 'windows', href: `${DOWNLOADS}/phylum-server-${VERSION}.zip`, isUsual: true },
-	{ title: 'Package for Linux', details: 'tar.gz, with setup.sh', icon: 'linux', href: `${DOWNLOADS}/phylum-server-${VERSION}.tar.gz` },
+	{ title: 'Package for Windows', details: 'ZIP, with setup.cmd', icon: 'windows', href: hostZip.href, isUsual: true },
+	{ title: 'Package for Linux', details: 'tar.gz, with setup.sh', icon: 'linux', href: hostTar.href },
 ];
 
 export const LINKS = {
-	CHECKSUMS: `${DOWNLOADS}/checksums.txt`,
+	CHECKSUMS: checksums.href,
 	RELEASE: `${GITHUB_URL}/releases/tag/v${VERSION}`,
 	ISSUES: `${GITHUB_URL}/issues`,
 	HOSTING_GUIDE: `${GITHUB_URL}/blob/main/docs/hosting.md`,
