@@ -12,7 +12,7 @@ export interface Spore {
 	opacity: number;
 }
 
-/** The size of the page, and of its parts that matter for the spores. */
+/** The size of the page down to the footer, and of its parts that matter for the spores. */
 export interface Page {
 	width: number;
 	height: number;
@@ -56,7 +56,7 @@ export function settle({ width, height, heroTop, heroHeight, logoX, logoY, logoW
 	// Further down only beside the words, if there is room
 	const margin = (width - CONTENT_WIDTH) / 2;
 	if (margin > 70) {
-		for (let y = heroTop + heroHeight + 160, i = 0; y < height - 200; y += 190 + chance(i) * 170, ++i) {
+		for (let y = heroTop + heroHeight + 160, i = 0; y < height - 60; y += 190 + chance(i) * 170, ++i) {
 			const isLeft = i % 2 === 0;
 			const away = margin * (0.15 + chance(i + 40) * 0.55);
 			const isBlue = i % 5 === 3;

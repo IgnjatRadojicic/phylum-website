@@ -36,10 +36,10 @@ export function drawSpores(canvas: HTMLCanvasElement, hero: HTMLElement, logo: H
 		canvas.style.width = canvas.style.height = '';  // The style sheet knows better: a phone's bars come and go
 		room[0] = width;
 		room[1] = height;
-		const middle = logo.getBoundingClientRect();
+		const middle = logo.getBoundingClientRect(), all = hero.parentElement ?? hero;
 		const before = spores;
 		spores = settle({
-			width, height: document.documentElement.scrollHeight, heroTop: hero.offsetTop, heroHeight: hero.offsetHeight,
+			width, height: all.offsetTop + all.offsetHeight, heroTop: hero.offsetTop, heroHeight: hero.offsetHeight,
 			logoX: middle.left + middle.width / 2, logoY: middle.top + middle.height / 2 + window.scrollY, logoWidth: middle.width,
 		}).slice(0, MOST).map((spore, i) => {
 			const same = before[i];  // An answer that opens makes the page longer, and those above stay where they float

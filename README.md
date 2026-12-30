@@ -17,6 +17,7 @@ npm run preview   # the finished page at http://localhost:4173
 | Title and description in search results | `index.html` |
 | Where the spores are and how they move | `src/components/spores/colony.ts` |
 | How a spore looks | `src/components/spores/shaders.ts` |
+| The E-DNA in the footer | `src/components/dna/drawHelix.ts` |
 
 **With a new version of Phylum,** change `VERSION` in `src/constants/site.ts`.
 

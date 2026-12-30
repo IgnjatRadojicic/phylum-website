@@ -1,5 +1,6 @@
 import logo from '../../assets/phylum-logo-small.webp';
 import { GITHUB_URL, LINKS, SECTIONS } from '../../constants/site';
+import Helix from '../dna/Helix';
 
 const PROJECT = [
 	{ label: 'Code on GitHub', href: GITHUB_URL },
@@ -21,11 +22,12 @@ function Links({ title, links }: { title: string; links: { label: string; href: 
 
 export default function Footer() {
 	return (
-		<footer className="border-t border-line bg-[#070d13]/95">
-			<div className="mx-auto grid max-w-[1120px] gap-10 px-6 py-14 text-[15px] min-[760px]:grid-cols-[2fr_1fr_1fr]">
+		<footer className="bg-linear-to-b from-transparent via-[#070d13] via-45% to-[#050a0f] pt-6">
+			<Helix />
+			<div className="mx-auto grid max-w-[1120px] gap-10 px-6 pt-14 pb-16 text-[15px] min-[760px]:grid-cols-[2fr_1fr_1fr]">
 				<div>
 					<div className="flex items-center gap-3"><img src={logo} alt="" width={48} height={48} /><span className="font-title text-xl">PHYLUM</span></div>
-					<p className="mt-4 max-w-md text-quiet">Phylum is a fan project that keeps Darkspore playable. It is not affiliated with EA or Maxis, contains none of their files, and needs your own copy of the game. Darkspore is a trademark of Electronic Arts.</p>
+					<p className="mt-4 max-w-md text-quiet">Phylum is a fan project that keeps Darkspore playable. It is not affiliated with EA or Maxis, and it needs your own copy of the game. Darkspore is a trademark of Electronic Arts.</p>
 				</div>
 				<Links title="On this page" links={SECTIONS.map(({ id, label }) => ({ label, href: `#${id}` }))} />
 				<Links title="The project" links={PROJECT} />

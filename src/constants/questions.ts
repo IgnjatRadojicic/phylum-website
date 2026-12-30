@@ -15,7 +15,7 @@ export const QUESTIONS: Question[] = [
 	},
 	{
 		question: 'Do I need to own Darkspore?',
-		answer: 'You need your own copy of the game from Steam. The free demo is enough, because its files already hold the whole game. Phylum contains no game files, and it helps you install the demo if you do not have it yet.',
+		answer: 'You need your own copy of the game from Steam. The free demo is enough, because its files already hold the whole game. The game itself is not part of Phylum, which reads what it needs from your copy and helps you install the demo if you do not have it yet.',
 	},
 	{
 		question: 'Is Phylum free?',
