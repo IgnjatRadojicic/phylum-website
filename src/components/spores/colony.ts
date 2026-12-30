@@ -26,6 +26,7 @@ export interface Page {
 
 const CONTENT_WIDTH = 1120;
 const WIDE = 900;
+const ROOM_AT_THE_LEFT = 1360;
 
 /** In the first section: x and y as shares of it, and the radius for a screen that is 1440 wide. The words stay free. */
 const HERO_WIDE = [
@@ -46,9 +47,10 @@ export function settle({ width, height, heroTop, heroHeight, logoX, logoY, logoW
 	const isWide = width >= WIDE;
 	const scale = isWide ? Math.min(1.35, Math.max(0.75, width / 1440)) : 1;
 	if (isWide) {
-		add(logoX, logoY, Math.min(heroHeight * 0.4, logoWidth * 0.66), true, 0.55);  // Behind the logo
+		add(logoX, logoY, Math.min(heroHeight * 0.4, logoWidth * 0.66, width * 0.235), true, 0.55);  // Behind the logo
 	}
 	for (const [x, y, radius] of isWide ? HERO_WIDE : HERO_NARROW) {
+		if (isWide && x < 0.1 && width < ROOM_AT_THE_LEFT) continue;  // The words begin at the edge there
 		add(x * width, heroTop + y * heroHeight, radius * scale);
 	}
 	// Further down only beside the words, if there is room
