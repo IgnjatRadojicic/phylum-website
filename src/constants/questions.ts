@@ -48,7 +48,7 @@ export const QUESTIONS: Question[] = [
 	},
 	{
 		question: 'What do I do if something breaks?',
-		answer: 'Open Settings in Phylum, click Save logs, and add that file to a bug report on GitHub. Your user name, computer name, passwords and internet addresses are taken out of it.',
-		links: [{ label: 'Report a bug', href: LINKS.ISSUES }],
+		answer: 'Open Settings in Phylum, click Save logs, and add that file to a bug report on GitHub. Your user name, computer name, passwords and internet addresses are taken out of it. If you only need a quick answer, ask us on Discord.',
+		links: [{ label: 'Report a bug', href: LINKS.ISSUES }, { label: 'Ask on Discord', href: LINKS.DISCORD }],
 	},
 ];

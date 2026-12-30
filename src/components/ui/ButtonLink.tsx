@@ -11,5 +11,5 @@ interface ButtonLinkProps extends Omit<ComponentProps<'a'>, 'className'> {
 }
 
 export default function ButtonLink({ variant = 'secondary', isLarge = false, ...rest }: ButtonLinkProps) {
-	return <a {...rest} className={`inline-flex items-center justify-center rounded border text-center font-semibold transition-colors ${isLarge ? 'min-h-14 px-8 text-lg' : 'min-h-11 px-5 text-base'} ${VARIANTS[variant]}`} />;
+	return <a {...rest} className={`inline-flex items-center justify-center gap-3 rounded border text-center font-semibold transition-colors ${isLarge ? 'min-h-14 px-8 text-lg' : 'min-h-11 px-5 text-base'} ${VARIANTS[variant]}`} />;
 }

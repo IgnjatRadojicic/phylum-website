@@ -36,8 +36,7 @@ export const LINKS = {
 	CREDITS: `${GITHUB_URL}#credits`,
 	LICENSE: `${GITHUB_URL}/blob/main/LICENSE`,
 	RECAP: 'https://github.com/Resurrection-Capsule/Resurrection-Capsule',
-	/** Null: it is left out. */
-	DISCORD: null as string | null,
+	DISCORD: 'https://discord.gg/q3xqKURcsz',
 } as const;
 
 export const SECTIONS = [
