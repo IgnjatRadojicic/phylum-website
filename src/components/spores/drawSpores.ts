@@ -37,10 +37,14 @@ export function drawSpores(canvas: HTMLCanvasElement, hero: HTMLElement, logo: H
 		room[0] = width;
 		room[1] = height;
 		const middle = logo.getBoundingClientRect();
+		const before = spores;
 		spores = settle({
 			width, height: document.documentElement.scrollHeight, heroTop: hero.offsetTop, heroHeight: hero.offsetHeight,
 			logoX: middle.left + middle.width / 2, logoY: middle.top + middle.height / 2 + window.scrollY, logoWidth: middle.width,
-		}).slice(0, MOST);
+		}).slice(0, MOST).map((spore, i) => {
+			const same = before[i];  // An answer that opens makes the page longer, and those above stay where they float
+			return same?.homeX === spore.homeX && same.homeY === spore.homeY ? same : spore;
+		});
 		draw();
 	}
 

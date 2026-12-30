@@ -1,5 +1,14 @@
-/** Also given to search engines as they stand here, so the answers are plain text. */
-export const QUESTIONS = [
+import { LINKS } from './site';
+
+interface Question {
+	question: string;
+	/** Also given to search engines as it stands here, so it is plain text. */
+	answer: string;
+	/** Where to read on. */
+	links?: { label: string; href: string }[];
+}
+
+export const QUESTIONS: Question[] = [
 	{
 		question: 'Can you still play Darkspore?',
 		answer: 'Yes, with Phylum. EA closed the official servers in 2016, and the game does not start a single level without one. Phylum brings a server that runs on your own computer, so you can play the campaign again, alone or with friends.',
@@ -27,5 +36,19 @@ export const QUESTIONS = [
 	{
 		question: 'Do my old heroes come back?',
 		answer: 'No. They were stored on EA\'s servers and are gone, so you begin a new campaign. Your new progress is saved on your own computer, and you can export it to a file.',
+	},
+	{
+		question: 'Is there a version for ARM or a .deb package?',
+		answer: 'Not at the moment. The AppImage runs on Debian, Ubuntu and other distributions without a package. Darkspore itself is a program for Intel and AMD processors, so Phylum needs one of those as well.',
+	},
+	{
+		question: 'How do I know that the download is safe?',
+		answer: 'GitHub builds every file from our public code and keeps a proof of where it came from, which you can check yourself. The release page has the checksums and explains how. Windows warns you all the same, because we have not signed the setup with a certificate yet.',
+		links: [{ label: 'Release page', href: LINKS.RELEASE }, { label: 'Checksums', href: LINKS.CHECKSUMS }],
+	},
+	{
+		question: 'What do I do if something breaks?',
+		answer: 'Open Settings in Phylum, click Save logs, and add that file to a bug report on GitHub. Your user name, computer name, passwords and internet addresses are taken out of it.',
+		links: [{ label: 'Report a bug', href: LINKS.ISSUES }],
 	},
 ];

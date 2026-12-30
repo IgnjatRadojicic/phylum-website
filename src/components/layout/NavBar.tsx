@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { GITHUB_URL, SECTIONS } from '../../constants/site';
 import { useActiveSection } from '../../hooks/useActiveSection';
+import Icon from '../ui/Icon';
 
 const LINK = 'flex h-full items-center border-b-2 px-3.5 text-[15px] font-semibold whitespace-nowrap transition-colors';
 
@@ -21,7 +22,7 @@ export default function NavBar() {
 								className={`${LINK} ${active === id ? 'border-accent text-ink' : 'border-transparent text-quiet hover:text-ink'}`}>{label}</a>
 						</li>
 					))}
-					<li className="h-11 min-[760px]:h-full"><a href={GITHUB_URL} className={`${LINK} border-transparent text-quiet hover:text-ink`}>GitHub</a></li>
+					<li className="h-11 min-[760px]:h-full"><a href={GITHUB_URL} className={`${LINK} gap-2 border-transparent text-quiet hover:text-ink`}><Icon name="github" size={18} />GitHub</a></li>
 				</ul>
 			</nav>
 		</header>
