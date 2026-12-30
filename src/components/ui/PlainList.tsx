@@ -1,9 +1,19 @@
-import type { ReactNode } from 'react';
+import SporeMark, { type SporeState } from './SporeMark';
 
-export default function PlainList({ items }: { items: ReactNode[] }) {
+interface PlainListProps {
+	items: string[];
+	state?: SporeState;
+}
+
+export default function PlainList({ items, state }: PlainListProps) {
 	return (
-		<ul className="grid gap-2.5 text-quiet">
-			{items.map((item, i) => <li key={i} className="relative pl-6 before:absolute before:top-[0.62em] before:left-0 before:size-2 before:rounded-full before:bg-accent before:content-['']">{item}</li>)}
+		<ul className="grid gap-3 text-quiet">
+			{items.map((item, i) => (
+				<li key={item} className="grid grid-cols-[1rem_1fr] gap-x-3.5">
+					<span className="pt-[0.42em]"><SporeMark state={state} turn={i * 83} /></span>
+					{item}
+				</li>
+			))}
 		</ul>
 	);
 }

@@ -11,8 +11,8 @@ export default function Goal() {
 			</div>
 			<div className="grid gap-x-8 gap-y-12 min-[760px]:grid-cols-3">
 				<Column title="Works now"><PlainList items={['The tutorial and the campaign', 'All 25 heroes with their four variants', 'The ship with the hero editor, the shop and upgrades', 'Your progress, saved on your own computer']} /></Column>
-				<Column title="In testing"><PlainList items={['Co-op with friends', 'PvP, also against bots', 'Public servers with accounts of their own', 'The later rounds of planets']} /></Column>
-				<Column title="Still missing"><PlainList items={['A list of public servers in the launcher', 'Special effects that some planets have in later rounds', 'Finding other players for a match']} /></Column>
+				<Column title="In testing" state="growing"><PlainList state="growing" items={['Co-op with friends', 'PvP, also against bots', 'Public servers with accounts of their own', 'The later rounds of planets']} /></Column>
+				<Column title="Still missing" state="empty"><PlainList state="empty" items={['A list of public servers in the launcher', 'Special effects that some planets have in later rounds', 'Finding other players for a match']} /></Column>
 			</div>
 		</Section>
 	);
