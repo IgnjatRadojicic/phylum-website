@@ -11,7 +11,7 @@ interface Question {
 export const QUESTIONS: Question[] = [
 	{
 		question: 'Can you still play Darkspore?',
-		answer: 'Yes, with Phylum. EA closed the official servers in 2016, and the game does not start a single level without one. Phylum brings a server that runs on your own computer, so you can play the campaign again, alone or with friends.',
+		answer: 'Yes, with Phylum. Darkspore closed in 2016, and the game does not start a single level without a server. Phylum brings a server that runs on your own computer, so you can play the campaign again, alone or with friends.',
 	},
 	{
 		question: 'Do I need to own Darkspore?',
@@ -31,7 +31,7 @@ export const QUESTIONS: Question[] = [
 	},
 	{
 		question: 'Why did Darkspore shut down?',
-		answer: 'EA switched off the servers on March 1, 2016, five years after the game came out. Darkspore keeps its heroes, items and progress on a server even when you play alone, so the whole game went dark that day.',
+		answer: 'Darkspore closed on March 1, 2016, five years after the game came out. Darkspore keeps its heroes, items and progress on a server even when you play alone, so the whole game went dark that day.',
 	},
 	{
 		question: 'Do my old heroes come back?',
