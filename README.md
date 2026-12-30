@@ -23,4 +23,4 @@ npm run preview   # the finished page at http://localhost:4173
 
 ## Vercel
 
-Vercel finds all it needs in `vercel.json`. Set `SITE_URL` to the site's own address, such as `https://example.com`, once it has one. Without it, search engines are told the address that Vercel gives.
+Vercel finds all it needs in `vercel.json`, and builds the site again with every push to `main`. The address that search engines are told is in `scripts/prerender.mjs`.

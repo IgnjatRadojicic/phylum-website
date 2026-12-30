@@ -2,9 +2,9 @@
 import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { describe, render } from '../.prerender/prerender.js';
 
-// SITE_URL is the address that people should find. Without it, the one that Vercel gives the project
-const { SITE_URL, VERCEL_PROJECT_PRODUCTION_URL: onVercel, VERCEL_ENV } = process.env;
-const address = (SITE_URL || (onVercel ? `https://${onVercel}` : 'http://localhost:4173')).replace(/\/+$/, '');
+// The address that people should find, whichever one the page is opened with
+const address = 'https://phylumds.com';
+const { VERCEL_ENV } = process.env;
 const isPublic = VERCEL_ENV === undefined || VERCEL_ENV === 'production';
 
 const fonts = readdirSync('dist/assets').filter(name => name.endsWith('.woff2'));
