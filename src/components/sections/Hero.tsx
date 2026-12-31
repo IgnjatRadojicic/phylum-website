@@ -1,5 +1,5 @@
 import logo from '../../assets/phylum-logo.webp';
-import { VERSION } from '../../constants/site';
+import { IS_TEST, VERSION } from '../../constants/site';
 import { LOGO_ID } from '../spores/SporeField';
 import ButtonLink from '../ui/ButtonLink';
 import SporeMark from '../ui/SporeMark';
@@ -20,7 +20,7 @@ export default function Hero() {
 					</h1>
 					<p className="mt-6 text-lg text-[#c3d2da] min-[700px]:text-[19px]">Darkspore closed in 2016, and because the game needs its servers even when you play alone, it could not be played any more. We bring it back with a launcher and a server of our own, which run on your computer and stay as close to the original as we can get.</p>
 					<div className="mt-9 flex flex-wrap gap-4">
-						<ButtonLink href="#play" variant="primary" isLarge>Play the pre-release</ButtonLink>
+						<ButtonLink href="#play" variant="primary" isLarge>{IS_TEST ? 'Play the pre-release' : 'Play Phylum'}</ButtonLink>
 						<ButtonLink href="#host" isLarge>Host a server</ButtonLink>
 					</div>
 					<p className="mt-5 text-[15px] text-quiet">Free and open source. Version {VERSION} for Windows and Linux.</p>
